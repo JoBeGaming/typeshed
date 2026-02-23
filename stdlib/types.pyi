@@ -25,6 +25,7 @@ if sys.version_info >= (3, 14):
 __all__ = [
     "FunctionType",
     "LambdaType",
+    "lookup_special",
     "CodeType",
     "MappingProxyType",
     "SimpleNamespace",
@@ -634,6 +635,12 @@ class MemberDescriptorType:
     def __set__(self, instance: Any, value: Any, /) -> None: ...
     def __delete__(self, instance: Any, /) -> None: ...
 
+_sentinel = object()
+
+@overload
+def lookup_special[T](object: object, name: str, default: T, /) -> Any | T: ...
+@overload
+def lookup_special(object: object, name: str, default: object = _sentinel, /) -> Any: ...
 def new_class(
     name: str,
     bases: Iterable[object] = (),
